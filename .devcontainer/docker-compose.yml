@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  workspace:
+    image: php:8.1-apache
+    volumes:
+      - ..:/workspace:cached
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    environment:
+      APACHE_RUN_USER: www-data
+      APACHE_RUN_GROUP: www-data
+    command: ["/bin/bash", "-lc", "apache2-foreground"]
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: a1sportx
+      MYSQL_USER: a1sportx
+      MYSQL_PASSWORD: secret
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

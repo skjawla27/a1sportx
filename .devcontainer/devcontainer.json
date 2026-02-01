@@ -1,0 +1,16 @@
+{
+  "name": "a1sportx Codespace",
+  "dockerComposeFile": ["docker-compose.yml"],
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "forwardPorts": [80],
+  "postCreateCommand": "echo 'Devcontainer ready'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "bmewburn.vscode-intelephense-client"
+      ]
+    }
+  }
+}
